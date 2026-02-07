@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Be My Valentine 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg,#ffd6e7,#ffeef6);
+  font-family: 'Baloo 2', cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 30px;
+  width: 420px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+#textBox {
+  background: #ffe4f1;
+  padding: 14px;
+  border-radius: 18px;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+iframe {
+  width: 300px;
+  height: 260px;
+  border: none;
+  border-radius: 18px;
+}
+
+button {
+  font-size: 20px;
+  padding: 14px 24px;
+  margin: 8px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+#yes {
+  background: #ff6fae;
+  color: white;
+}
+
+#no {
+  background: #e0e0e0;
+}
+
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: pink;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh) rotate(360deg); }
+}
+
+@keyframes rise {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div id="textBox">I know im a little late but, Will you be my valentine tiyu? 💞🥺</div>
+
+  <iframe id="gif"
+  src="https://tenor.com/embed/10804346947536782797"></iframe>
+
+  <div>
+    <button id="yes">Yes 💗</button>
+    <button id="no">No</button>
+  </div>
+</div>
+
+<!-- ONE master audio player -->
+<audio id="player"></audio>
+
+<script>
+
+document.body.addEventListener("click", () => {
+  player.play().then(()=>{
+    player.pause();
+    player.currentTime = 0;
+  }).catch(()=>{});
+}, { once: true });
+
+const gif = document.getElementById("gif");
+const text = document.getElementById("textBox");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const player = document.getElementById("player");
+
+function play(file){
+  player.pause();
+  player.currentTime = 0;
+  player.src = file + ".mp3";
+
+  player.oncanplaythrough = () => {
+    player.play().catch(()=>{});
+  };
+}
+
+const sounds = ["b","c","d","e","f","g","h","i"];
+
+let scaleNo = 1;
+let scaleYes = 1;
+let click = 0;
+
+const scenes = [
+["Umm what… 😳🐾","5991920615405934389"],
+["HUH, what do u mean no? 😭❓","27377993"],
+["Stop it, ure breaking my ❤️😿","17985375879175466571"],
+["I'll cry now..🥺💔","13513518771875024754"],
+["KYA HAIIIII 😭🐱","17410238137605973596"],
+["Ouch dumbo.. 💔😤","4231717927828306245"],
+["Yes daba warna jaa katti 😠🐾","7420873232229821020"]
+];
+
+noBtn.onclick = () => {
+
+if(click < scenes.length){
+
+gif.src="https://tenor.com/embed/"+scenes[click][1];
+text.textContent=scenes[click][0];
+
+play(sounds[click]);
+
+if(click===0) noBtn.textContent="No?";
+
+scaleNo -= 0.1;
+scaleYes += 0.15;
+
+noBtn.style.transform=`scale(${scaleNo})`;
+yesBtn.style.transform=`scale(${scaleYes})`;
+
+click++;
+
+if(click===scenes.length){
+noBtn.style.display="none";
+yesBtn.style.transform="scale(2.8)";
+}
+
+}
+};
+
+yesBtn.onclick = () => {
+
+gif.src="https://tenor.com/embed/26555219";
+text.textContent="YAYAYA MY CRUSH IS MY VALENTINE 💕🐱✨";
+document.body.style.background="#ff4fa3";
+
+setTimeout(()=>play("j"),100);
+
+for(let i=0;i<120;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.animationDelay=Math.random()*3+"s";
+document.body.appendChild(c);
+}
+
+for(let i=0;i<25;i++){
+let b=document.createElement("div");
+b.textContent="🎈";
+b.style.position="fixed";
+b.style.bottom="-50px";
+b.style.left=Math.random()*100+"vw";
+b.style.fontSize=(30+Math.random()*40)+"px";
+b.style.animation="rise 6s linear forwards";
+document.body.appendChild(b);
+}
+
+};
+
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.textContent="💖";
+  h.style.position="fixed";
+  h.style.left=Math.random()*100+"vw";
+  h.style.top="-20px";
+  h.style.fontSize=(20+Math.random()*20)+"px";
+  h.style.animation="fall 6s linear";
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(),6000);
+},600);
+
+</script>
+
+</body>
+</html>
